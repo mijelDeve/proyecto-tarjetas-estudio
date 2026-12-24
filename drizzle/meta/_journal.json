@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798074834260,
+      "tag": "0000_mazos_y_tarjetas",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798075952027,
+      "tag": "0001_repaso",
+      "breakpoints": true
+    }
+  ]
+}

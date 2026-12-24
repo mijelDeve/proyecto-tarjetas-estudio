@@ -1,0 +1,725 @@
+{
+  "id": "05702351-2d22-493d-a28e-32141864c9a5",
+  "prevId": "6d7b5bbb-4d62-484c-861b-fee0bf19c5cb",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.mazos": {
+      "name": "mazos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mazo_padre_id": {
+          "name": "mazo_padre_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "posicion": {
+          "name": "posicion",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "archivado_en": {
+          "name": "archivado_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "mazos_padre_idx": {
+          "name": "mazos_padre_idx",
+          "columns": [
+            {
+              "expression": "mazo_padre_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "mazos_mazo_padre_id_mazos_id_fk": {
+          "name": "mazos_mazo_padre_id_mazos_id_fk",
+          "tableFrom": "mazos",
+          "tableTo": "mazos",
+          "columnsFrom": [
+            "mazo_padre_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "mazos_nombre_check": {
+          "name": "mazos_nombre_check",
+          "value": "length(\"mazos\".\"nombre\") between 1 and 80"
+        },
+        "mazos_no_es_su_padre": {
+          "name": "mazos_no_es_su_padre",
+          "value": "\"mazos\".\"mazo_padre_id\" is distinct from \"mazos\".\"id\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.ajustes": {
+      "name": "ajustes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "smallint",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "limite_nuevas": {
+          "name": "limite_nuevas",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "limite_repasos": {
+          "name": "limite_repasos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "retencion": {
+          "name": "retencion",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hora_de_cambio": {
+          "name": "hora_de_cambio",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "zona_horaria": {
+          "name": "zona_horaria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nuevas_con_atraso": {
+          "name": "nuevas_con_atraso",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "ajustes_una_fila": {
+          "name": "ajustes_una_fila",
+          "value": "\"ajustes\".\"id\" = 1"
+        },
+        "ajustes_retencion_check": {
+          "name": "ajustes_retencion_check",
+          "value": "\"ajustes\".\"retencion\" between 0.8 and 0.95"
+        },
+        "ajustes_hora_check": {
+          "name": "ajustes_hora_check",
+          "value": "\"ajustes\".\"hora_de_cambio\" between 0 and 23"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.anulaciones": {
+      "name": "anulaciones",
+      "schema": "",
+      "columns": {
+        "repaso_id": {
+          "name": "repaso_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "anulado_en": {
+          "name": "anulado_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.estados_de_memoria": {
+      "name": "estados_de_memoria",
+      "schema": "",
+      "columns": {
+        "tarjeta_id": {
+          "name": "tarjeta_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "fase": {
+          "name": "fase",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estabilidad": {
+          "name": "estabilidad",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estabilidad_rapida": {
+          "name": "estabilidad_rapida",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dificultad": {
+          "name": "dificultad",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "repeticiones": {
+          "name": "repeticiones",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fallos": {
+          "name": "fallos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dias_programados": {
+          "name": "dias_programados",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "paso_de_aprendizaje": {
+          "name": "paso_de_aprendizaje",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "marca": {
+          "name": "marca",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "proximo_repaso_en": {
+          "name": "proximo_repaso_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ultimo_repaso_en": {
+          "name": "ultimo_repaso_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "estados_proximo_idx": {
+          "name": "estados_proximo_idx",
+          "columns": [
+            {
+              "expression": "proximo_repaso_en",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "estados_de_memoria_tarjeta_id_tarjetas_id_fk": {
+          "name": "estados_de_memoria_tarjeta_id_tarjetas_id_fk",
+          "tableFrom": "estados_de_memoria",
+          "tableTo": "tarjetas",
+          "columnsFrom": [
+            "tarjeta_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "estados_fase_check": {
+          "name": "estados_fase_check",
+          "value": "\"estados_de_memoria\".\"fase\" in ('nueva', 'aprendizaje', 'repaso', 'reaprendizaje')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.reinicios": {
+      "name": "reinicios",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "reinicios_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tarjeta_id": {
+          "name": "tarjeta_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "en": {
+          "name": "en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "reinicios_tarjeta_idx": {
+          "name": "reinicios_tarjeta_idx",
+          "columns": [
+            {
+              "expression": "tarjeta_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "reinicios_tarjeta_id_tarjetas_id_fk": {
+          "name": "reinicios_tarjeta_id_tarjetas_id_fk",
+          "tableFrom": "reinicios",
+          "tableTo": "tarjetas",
+          "columnsFrom": [
+            "tarjeta_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.repasos": {
+      "name": "repasos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tarjeta_id": {
+          "name": "tarjeta_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "calificacion": {
+          "name": "calificacion",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "repasada_en": {
+          "name": "repasada_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "duracion_ms": {
+          "name": "duracion_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "recibido_en": {
+          "name": "recibido_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hora_corregida": {
+          "name": "hora_corregida",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "fase_previa": {
+          "name": "fase_previa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "repasos_tarjeta_idx": {
+          "name": "repasos_tarjeta_idx",
+          "columns": [
+            {
+              "expression": "tarjeta_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "repasada_en",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "repasos_repasada_idx": {
+          "name": "repasos_repasada_idx",
+          "columns": [
+            {
+              "expression": "repasada_en",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "repasos_tarjeta_id_tarjetas_id_fk": {
+          "name": "repasos_tarjeta_id_tarjetas_id_fk",
+          "tableFrom": "repasos",
+          "tableTo": "tarjetas",
+          "columnsFrom": [
+            "tarjeta_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "repasos_calificacion_check": {
+          "name": "repasos_calificacion_check",
+          "value": "\"repasos\".\"calificacion\" between 1 and 4"
+        },
+        "repasos_duracion_check": {
+          "name": "repasos_duracion_check",
+          "value": "\"repasos\".\"duracion_ms\" between 0 and 60000"
+        },
+        "repasos_fase_check": {
+          "name": "repasos_fase_check",
+          "value": "\"repasos\".\"fase_previa\" in ('nueva', 'aprendizaje', 'repaso', 'reaprendizaje')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.contenidos": {
+      "name": "contenidos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "mazo_id": {
+          "name": "mazo_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "frente": {
+          "name": "frente",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reverso": {
+          "name": "reverso",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nota_extra": {
+          "name": "nota_extra",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "frente_comparable": {
+          "name": "frente_comparable",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "eliminado_en": {
+          "name": "eliminado_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "contenidos_mazo_idx": {
+          "name": "contenidos_mazo_idx",
+          "columns": [
+            {
+              "expression": "mazo_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "contenidos_comparable_idx": {
+          "name": "contenidos_comparable_idx",
+          "columns": [
+            {
+              "expression": "frente_comparable",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "contenidos_mazo_id_mazos_id_fk": {
+          "name": "contenidos_mazo_id_mazos_id_fk",
+          "tableFrom": "contenidos",
+          "tableTo": "mazos",
+          "columnsFrom": [
+            "mazo_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "contenidos_tipo_check": {
+          "name": "contenidos_tipo_check",
+          "value": "\"contenidos\".\"tipo\" in ('pregunta', 'ida_y_vuelta', 'completar')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.tarjetas": {
+      "name": "tarjetas",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "contenido_id": {
+          "name": "contenido_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "variante": {
+          "name": "variante",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creada_en": {
+          "name": "creada_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actualizada_en": {
+          "name": "actualizada_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "tarjetas_contenido_id_contenidos_id_fk": {
+          "name": "tarjetas_contenido_id_contenidos_id_fk",
+          "tableFrom": "tarjetas",
+          "tableTo": "contenidos",
+          "columnsFrom": [
+            "contenido_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tarjetas_contenido_variante_unica": {
+          "name": "tarjetas_contenido_variante_unica",
+          "nullsNotDistinct": false,
+          "columns": [
+            "contenido_id",
+            "variante"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "tarjetas_estado_check": {
+          "name": "tarjetas_estado_check",
+          "value": "\"tarjetas\".\"estado\" in ('activa', 'pausada', 'retirada')"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

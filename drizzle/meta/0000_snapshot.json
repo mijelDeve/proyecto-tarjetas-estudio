@@ -1,0 +1,313 @@
+{
+  "id": "6d7b5bbb-4d62-484c-861b-fee0bf19c5cb",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.mazos": {
+      "name": "mazos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mazo_padre_id": {
+          "name": "mazo_padre_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "posicion": {
+          "name": "posicion",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "archivado_en": {
+          "name": "archivado_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "mazos_padre_idx": {
+          "name": "mazos_padre_idx",
+          "columns": [
+            {
+              "expression": "mazo_padre_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "mazos_mazo_padre_id_mazos_id_fk": {
+          "name": "mazos_mazo_padre_id_mazos_id_fk",
+          "tableFrom": "mazos",
+          "tableTo": "mazos",
+          "columnsFrom": [
+            "mazo_padre_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "mazos_nombre_check": {
+          "name": "mazos_nombre_check",
+          "value": "length(\"mazos\".\"nombre\") between 1 and 80"
+        },
+        "mazos_no_es_su_padre": {
+          "name": "mazos_no_es_su_padre",
+          "value": "\"mazos\".\"mazo_padre_id\" is distinct from \"mazos\".\"id\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.contenidos": {
+      "name": "contenidos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "mazo_id": {
+          "name": "mazo_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "frente": {
+          "name": "frente",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reverso": {
+          "name": "reverso",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nota_extra": {
+          "name": "nota_extra",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "frente_comparable": {
+          "name": "frente_comparable",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "eliminado_en": {
+          "name": "eliminado_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "contenidos_mazo_idx": {
+          "name": "contenidos_mazo_idx",
+          "columns": [
+            {
+              "expression": "mazo_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "contenidos_comparable_idx": {
+          "name": "contenidos_comparable_idx",
+          "columns": [
+            {
+              "expression": "frente_comparable",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "contenidos_mazo_id_mazos_id_fk": {
+          "name": "contenidos_mazo_id_mazos_id_fk",
+          "tableFrom": "contenidos",
+          "tableTo": "mazos",
+          "columnsFrom": [
+            "mazo_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "contenidos_tipo_check": {
+          "name": "contenidos_tipo_check",
+          "value": "\"contenidos\".\"tipo\" in ('pregunta', 'ida_y_vuelta', 'completar')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.tarjetas": {
+      "name": "tarjetas",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "contenido_id": {
+          "name": "contenido_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "variante": {
+          "name": "variante",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creada_en": {
+          "name": "creada_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actualizada_en": {
+          "name": "actualizada_en",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "tarjetas_contenido_id_contenidos_id_fk": {
+          "name": "tarjetas_contenido_id_contenidos_id_fk",
+          "tableFrom": "tarjetas",
+          "tableTo": "contenidos",
+          "columnsFrom": [
+            "contenido_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tarjetas_contenido_variante_unica": {
+          "name": "tarjetas_contenido_variante_unica",
+          "nullsNotDistinct": false,
+          "columns": [
+            "contenido_id",
+            "variante"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "tarjetas_estado_check": {
+          "name": "tarjetas_estado_check",
+          "value": "\"tarjetas\".\"estado\" in ('activa', 'pausada', 'retirada')"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

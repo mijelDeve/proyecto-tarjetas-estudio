@@ -1,0 +1,50 @@
+name: tarjetas
+
+# Desarrollo: `pnpm db:up` levanta solo la base de datos.
+# Servidor: `docker compose up -d --build` levanta la base de datos y la aplicación.
+# Las variables se leen del archivo .env de esta carpeta (ver .env.example).
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tarjetas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tarjetas}
+      POSTGRES_DB: tarjetas
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Crea las bases de pruebas la primera vez que arranca el contenedor
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    # Sin puertos publicados (TARJETAS.md §11). En desarrollo, docker-compose.dev.yml lo abre en 127.0.0.1.
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U tarjetas -d tarjetas']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    image: tarjetas:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://tarjetas:${POSTGRES_PASSWORD:-tarjetas}@db:5432/tarjetas
+      APP_TIMEZONE: ${APP_TIMEZONE:-America/Lima}
+      TZ: ${APP_TIMEZONE:-America/Lima}
+      IMAGENES_DIR: /datos/imagenes
+      # Nombres o IP con los que se abre la app (además de localhost). Ver .env.example.
+      HOSTS_PERMITIDOS: ${HOSTS_PERMITIDOS:-}
+    volumes:
+      # Imágenes de las tarjetas. Se respalda junto con la base: una sin la otra no sirve.
+      - imagenes:/datos/imagenes
+    # Sin login: por defecto solo se publica en 127.0.0.1.
+    # Pon APP_BIND con la IP de la red local o de la VPN del servidor. Nunca 0.0.0.0: Docker se salta ufw.
+    ports:
+      - '${APP_BIND:-127.0.0.1}:${APP_PORT:-3700}:3000'
+
+volumes:
+  pgdata:
+  imagenes:

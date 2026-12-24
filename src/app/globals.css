@@ -1,0 +1,277 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Tokens de docs/diseno.md (aprobado el 2026-12-23). Tema: el del sistema, o el elegido en Ajustes. */
+@custom-variant dark (&:where([data-tema='oscuro'], [data-tema='oscuro'] *));
+
+:root {
+  color-scheme: light;
+  --lienzo: #f7f7f4;
+  --superficie: #ffffff;
+  --superficie-hundida: #eeeeea;
+  --borde: #e2e2dc;
+  --borde-fuerte: #85857d;
+  --texto: #1a1c1e;
+  --texto-secundario: #45484c;
+  --texto-tenue: #62666b;
+  --acento: #2a5b94;
+  --acento-texto: #ffffff;
+  --acento-suave: #e5edf6;
+  --peligro: #b42318;
+  --aviso: #8a5a00;
+  --velo: rgb(26 28 30 / 0.35);
+  --sombra-flotante: 0 10px 30px rgb(26 28 30 / 0.1), 0 1px 2px rgb(26 28 30 / 0.08);
+
+  --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+  --lienzo: #121315;
+  --superficie: #1a1b1e;
+  --superficie-hundida: #232428;
+  --borde: #2d2f33;
+  --borde-fuerte: #75787e;
+  --texto: #e9eaec;
+  --texto-secundario: #b4b7bc;
+  --texto-tenue: #8c9096;
+  --acento: #8fb5e8;
+  --acento-texto: #0d1a2b;
+  --acento-suave: #1b2738;
+  --peligro: #f38a80;
+  --aviso: #e7b54a;
+  --velo: rgb(0 0 0 / 0.6);
+  --sombra-flotante: 0 10px 30px rgb(0 0 0 / 0.5);
+}
+
+/* Sin elección en Ajustes, sigue al sistema */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    color-scheme: dark;
+    --lienzo: #121315;
+    --superficie: #1a1b1e;
+    --superficie-hundida: #232428;
+    --borde: #2d2f33;
+    --borde-fuerte: #75787e;
+    --texto: #e9eaec;
+    --texto-secundario: #b4b7bc;
+    --texto-tenue: #8c9096;
+    --acento: #8fb5e8;
+    --acento-texto: #0d1a2b;
+    --acento-suave: #1b2738;
+    --peligro: #f38a80;
+    --aviso: #e7b54a;
+    --velo: rgb(0 0 0 / 0.6);
+    --sombra-flotante: 0 10px 30px rgb(0 0 0 / 0.5);
+  }
+}
+
+@theme inline {
+  --font-sans: var(--fuente-public-sans), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-lienzo: var(--lienzo);
+  --color-superficie: var(--superficie);
+  --color-hundida: var(--superficie-hundida);
+  --color-borde: var(--borde);
+  --color-borde-fuerte: var(--borde-fuerte);
+  --color-texto: var(--texto);
+  --color-secundario: var(--texto-secundario);
+  --color-tenue: var(--texto-tenue);
+  --color-acento: var(--acento);
+  --color-acento-texto: var(--acento-texto);
+  --color-acento-suave: var(--acento-suave);
+  --color-peligro: var(--peligro);
+  --color-aviso: var(--aviso);
+  --color-velo: var(--velo);
+  --shadow-flotante: var(--sombra-flotante);
+  --radius-control: 10px;
+  --radius-panel: 12px;
+  --radius-tarjeta: 16px;
+  --radius-hoja: 20px;
+  --ease-salida: var(--ease-salida);
+  --ease-panel: var(--ease-panel);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--lienzo);
+    color: var(--texto);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 450;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      font-size: 15px;
+      line-height: 22px;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--acento-suave);
+  }
+
+  /* Campos: 16 px o más para que iOS no haga zoom */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Respuesta al pulsar: confirma que la interfaz escuchó. Nada se anima con el teclado. */
+@utility pulsable {
+  transition: transform 140ms var(--ease-salida);
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+@utility cifras {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Texto de una tarjeta (docs/diseno.md: 22/31 en móvil, 26/36 en escritorio). Markdown saneado. */
+.texto-de-tarjeta {
+  font-size: 22px;
+  line-height: 31px;
+  font-weight: 450;
+
+  &[data-largo='true'] {
+    font-size: 18px;
+    line-height: 27px;
+  }
+  &[data-tamano='compacto'] {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  & > * + * {
+    margin-top: 0.6em;
+  }
+  & h1,
+  & h2,
+  & h3 {
+    font-weight: 630;
+    line-height: 1.25;
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.4em;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.4em;
+  }
+  & li::marker {
+    color: var(--texto-secundario);
+  }
+  & strong {
+    font-weight: 650;
+  }
+  & a {
+    color: var(--acento);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & blockquote {
+    border-left: 3px solid var(--borde-fuerte);
+    padding-left: 14px;
+    color: var(--texto-secundario);
+  }
+  & code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--superficie-hundida);
+    border-radius: 6px;
+    padding: 0.05em 0.3em;
+  }
+  & pre {
+    background: var(--superficie-hundida);
+    border-radius: 10px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    overflow-wrap: normal;
+    font-size: 15px;
+    line-height: 23px;
+    & code {
+      background: none;
+      padding: 0;
+      font-size: inherit;
+    }
+  }
+  & table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.8em;
+  }
+  & th,
+  & td {
+    border: 1px solid var(--borde);
+    padding: 4px 8px;
+  }
+  & .espacio {
+    border-radius: 6px;
+    padding: 0 0.25em;
+    font-weight: 560;
+  }
+  & .espacio[data-aspecto='oculto'] {
+    background: var(--superficie-hundida);
+    color: var(--texto-secundario);
+  }
+  & .espacio[data-aspecto='revelado'] {
+    background: var(--acento-suave);
+    color: var(--acento);
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 26px;
+    line-height: 36px;
+    &[data-largo='true'] {
+      font-size: 19px;
+      line-height: 29px;
+    }
+    &[data-tamano='compacto'] {
+      font-size: 15px;
+      line-height: 22px;
+    }
+  }
+}
+
+/* Revelar la respuesta: opacidad y 4 px, 120 ms (docs/diseno.md). Solo al tocar, no con el teclado. */
+@keyframes revelar {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes revelar {
+    from {
+      opacity: 0;
+    }
+  }
+}

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Muestra de diseño · Tarjetas</title>
+    <link rel="stylesheet" href="font.css" />
+    <style>
+      :root {
+        color-scheme: light;
+        --lienzo: #f7f7f4;
+        --superficie: #ffffff;
+        --superficie-hundida: #eeeeea;
+        --borde: #e2e2dc;
+        --borde-fuerte: #85857d;
+        --texto: #1a1c1e;
+        --texto-secundario: #45484c;
+        --texto-tenue: #62666b;
+        --acento: #2a5b94;
+        --acento-texto: #ffffff;
+        --acento-suave: #e5edf6;
+        --aviso: #8a5a00;
+        --radio-control: 10px;
+        --radio-tarjeta: 16px;
+        --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      :root[data-tema='oscuro'] {
+        color-scheme: dark;
+        --lienzo: #121315;
+        --superficie: #1a1b1e;
+        --superficie-hundida: #232428;
+        --borde: #2d2f33;
+        --borde-fuerte: #75787e;
+        --texto: #e9eaec;
+        --texto-secundario: #b4b7bc;
+        --texto-tenue: #8c9096;
+        --acento: #8fb5e8;
+        --acento-texto: #0d1a2b;
+        --acento-suave: #1b2738;
+        --aviso: #e7b54a;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-tema='claro']) {
+          color-scheme: dark;
+          --lienzo: #121315;
+          --superficie: #1a1b1e;
+          --superficie-hundida: #232428;
+          --borde: #2d2f33;
+          --borde-fuerte: #75787e;
+          --texto: #e9eaec;
+          --texto-secundario: #b4b7bc;
+          --texto-tenue: #8c9096;
+          --acento: #8fb5e8;
+          --acento-texto: #0d1a2b;
+          --acento-suave: #1b2738;
+          --aviso: #e7b54a;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--lienzo);
+        color: var(--texto);
+        font-family: 'Public Sans', system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+        -webkit-font-smoothing: antialiased;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--acento);
+        outline-offset: 2px;
+      }
+      .nota-muestra {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--borde);
+        color: var(--texto-secundario);
+        font-size: 13px;
+      }
+      .control {
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: var(--radio-control);
+        border: 1px solid var(--borde-fuerte);
+        background: var(--superficie);
+        cursor: pointer;
+      }
+      .pantallas {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 48px;
+        padding: 24px 16px 48px;
+      }
+      @media (min-width: 1024px) {
+        .pantallas {
+          grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+          padding: 48px;
+          align-items: start;
+        }
+      }
+      .etiqueta-pantalla {
+        margin: 0 0 12px;
+        color: var(--texto-tenue);
+        font-size: 13px;
+      }
+
+      /* Hoy */
+      .cifra {
+        margin: 0;
+        font-size: 34px;
+        line-height: 38px;
+        font-weight: 630;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.01em;
+      }
+      .cifra-sub {
+        margin: 4px 0 0;
+        color: var(--texto-secundario);
+        font-variant-numeric: tabular-nums;
+      }
+      .principal {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin-top: 24px;
+        min-height: 56px;
+        border: 0;
+        border-radius: var(--radio-control);
+        background: var(--acento);
+        color: var(--acento-texto);
+        font-weight: 560;
+        font-size: 17px;
+        cursor: pointer;
+      }
+      .aviso {
+        margin: 24px 0 0;
+        padding: 12px 0;
+        border-top: 1px solid var(--borde);
+        color: var(--texto-secundario);
+        font-size: 15px;
+      }
+      .aviso strong {
+        color: var(--aviso);
+        font-weight: 560;
+      }
+      .aviso a {
+        color: var(--acento);
+      }
+      .mazos {
+        list-style: none;
+        margin: 32px 0 0;
+        padding: 0;
+        border-top: 1px solid var(--borde);
+      }
+      .mazos h2 {
+        font-size: 15px;
+        font-weight: 560;
+        margin: 16px 0 4px;
+      }
+      .mazos li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 52px;
+        border-bottom: 1px solid var(--borde);
+      }
+      .mazos .nombre {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .mazos .ruta {
+        color: var(--texto-tenue);
+      }
+      .mazos .cuantas {
+        color: var(--texto-secundario);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        flex: none;
+      }
+
+      /* Estudiar */
+      .estudiar {
+        display: flex;
+        flex-direction: column;
+        min-height: 640px;
+        border: 1px solid var(--borde);
+        border-radius: 20px;
+        overflow: hidden;
+        background: var(--lienzo);
+      }
+      .barra {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 4px 8px;
+      }
+      .barra button {
+        min-width: 44px;
+        min-height: 44px;
+        border: 0;
+        background: none;
+        color: var(--texto-secundario);
+        cursor: pointer;
+        padding: 0 8px;
+        border-radius: var(--radio-control);
+      }
+      .contador {
+        color: var(--texto-secundario);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      .zona {
+        flex: 1;
+        padding: 8px 16px 16px;
+        display: grid;
+        align-content: start;
+      }
+      .tarjeta {
+        background: var(--superficie);
+        border: 1px solid var(--borde);
+        border-radius: var(--radio-tarjeta);
+        padding: 24px;
+        max-width: 34em;
+        width: 100%;
+        margin-inline: auto;
+      }
+      .mazo-de-tarjeta {
+        margin: 0 0 16px;
+        color: var(--texto-secundario);
+        font-size: 13px;
+      }
+      .frente,
+      .reverso {
+        margin: 0;
+        font-size: 22px;
+        line-height: 31px;
+        font-weight: 450;
+      }
+      .separador {
+        border: 0;
+        border-top: 1px solid var(--borde);
+        margin: 24px 0;
+      }
+      .reverso {
+        animation: revelar 120ms var(--ease-salida);
+      }
+      .espacio {
+        background: var(--acento-suave);
+        color: var(--acento);
+        border-radius: 6px;
+        padding: 0 4px;
+        font-weight: 560;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.85em;
+        background: var(--superficie-hundida);
+        border-radius: 6px;
+        padding: 1px 5px;
+      }
+      @keyframes revelar {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reverso {
+          animation: none;
+        }
+      }
+      .franja {
+        position: sticky;
+        bottom: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+        border-top: 1px solid var(--borde);
+        background: var(--lienzo);
+      }
+      .calificar {
+        display: grid;
+        place-content: center;
+        gap: 2px;
+        min-height: 64px;
+        padding: 4px;
+        text-align: center;
+        border-radius: var(--radio-control);
+        border: 1px solid var(--borde-fuerte);
+        background: var(--superficie);
+        cursor: pointer;
+      }
+      .calificar b {
+        font-weight: 560;
+        font-size: 15px;
+        line-height: 20px;
+      }
+      .calificar span {
+        color: var(--texto-secundario);
+        font-size: 13px;
+        line-height: 18px;
+        font-variant-numeric: tabular-nums;
+      }
+      .calificar kbd {
+        display: none;
+        font:
+          560 12px/16px 'Public Sans',
+          sans-serif;
+        color: var(--texto-tenue);
+      }
+      .calificar.bien {
+        background: var(--acento);
+        border-color: var(--acento);
+        color: var(--acento-texto);
+      }
+      .calificar.bien span,
+      .calificar.bien kbd {
+        color: inherit;
+        opacity: 0.85;
+      }
+      @media (min-width: 1024px) {
+        .cifra {
+          font-size: 40px;
+          line-height: 44px;
+        }
+        .principal {
+          width: auto;
+          padding: 0 32px;
+        }
+        .zona {
+          padding: 24px 48px;
+        }
+        .tarjeta {
+          padding: 48px;
+        }
+        .frente,
+        .reverso {
+          font-size: 26px;
+          line-height: 36px;
+        }
+        .franja {
+          position: static;
+          max-width: calc(34em + 2px);
+          width: 100%;
+          margin: 0 auto 24px;
+          border: 0;
+          padding: 0 0;
+        }
+        .calificar {
+          min-height: 56px;
+        }
+        .calificar kbd {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nota-muestra">
+      <span>Muestra de docs/diseno.md: textos de ejemplo, sin funcionalidad.</span>
+      <button class="control" type="button" id="tema">Cambiar tema</button>
+    </div>
+
+    <main class="pantallas">
+      <section aria-labelledby="hoy">
+        <p class="etiqueta-pantalla">Pantalla Hoy</p>
+        <h1 class="cifra" id="hoy">28 tarjetas</h1>
+        <p class="cifra-sub">unos 7 min · 18 repasos y 10 nuevas</p>
+        <button class="principal" type="button">Estudiar</button>
+        <p class="aviso">
+          <strong>Vamos por partes: hoy 100.</strong> Las tarjetas nuevas están en pausa mientras te
+          pones al día. <a href="#">Cambiar</a>
+        </p>
+        <ul class="mazos">
+          <li>
+            <span class="nombre">Inglés <span class="ruta">› Verbos irregulares</span></span
+            ><span class="cuantas">14 pendientes</span>
+          </li>
+          <li>
+            <span class="nombre">Arquitectura de software</span
+            ><span class="cuantas">9 pendientes</span>
+          </li>
+          <li>
+            <span class="nombre"
+              >Historia del Perú
+              <span class="ruta">› República › Siglo XIX y la guerra con Chile</span></span
+            ><span class="cuantas">5 pendientes</span>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="estudiar">
+        <p class="etiqueta-pantalla" id="estudiar">Pantalla Estudiar, con la respuesta revelada</p>
+        <div class="estudiar">
+          <div class="barra">
+            <button type="button">Salir</button>
+            <span class="contador">12 de 28</span>
+            <button type="button" aria-label="Más acciones">Más</button>
+          </div>
+          <div class="zona">
+            <article class="tarjeta">
+              <p class="mazo-de-tarjeta">Arquitectura de software</p>
+              <p class="frente">¿Qué es un <code>puerto</code> en la arquitectura hexagonal?</p>
+              <hr class="separador" />
+              <p class="reverso" aria-live="polite">
+                Una interfaz que define el <span class="espacio">dominio</span> y que un adaptador
+                implementa.
+              </p>
+            </article>
+          </div>
+          <div class="franja" role="group" aria-label="¿Qué tan bien la recordaste?">
+            <button class="calificar" type="button">
+              <b>Otra vez</b><span>10 min</span><kbd>1</kbd>
+            </button>
+            <button class="calificar" type="button">
+              <b>Difícil</b><span>2 d</span><kbd>2</kbd>
+            </button>
+            <button class="calificar bien" type="button">
+              <b>Bien</b><span>4 d</span><kbd>3</kbd>
+            </button>
+            <button class="calificar" type="button">
+              <b>Fácil</b><span>3 sem</span><kbd>4</kbd>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      document.getElementById('tema').addEventListener('click', () => {
+        const oscuro = document.documentElement.dataset.tema
+          ? document.documentElement.dataset.tema === 'oscuro'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.tema = oscuro ? 'claro' : 'oscuro';
+      });
+    </script>
+  </body>
+</html>
